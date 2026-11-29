@@ -16,7 +16,7 @@ router = Router()
 
 @router.message(Command('start'))
 async def start_handler(message: Message):
-    await message.answer('Привет. Что хотел ?')
+    await message.answer('Привет!')
 
 
 @router.message(F.text == 'привет')
@@ -27,7 +27,7 @@ async def hello_handler(message: Message):
 @router.message(Command('mem'))
 async def mem_handler(message: Message):
     photo = FSInputFile('media/image.png')
-    await message.answer_photo(photo=photo, caption='описание')
+    await message.answer_photo(photo=photo, caption='Спасибо за обращение')
     await bot.send_message(chat_id=5113069838, text='Кто-то нажал на /mem')
 
 
