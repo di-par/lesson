@@ -1,6 +1,6 @@
 .env
 venv
-lessons/
+.hw3-1.py
 
 # Created by https://www.toptal.com/developers/gitignore/api/python,visualstudiocode,venv
 # Edit at https://www.toptal.com/developers/gitignore?templates=python,visualstudiocode,venv
