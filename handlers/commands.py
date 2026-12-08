@@ -44,7 +44,8 @@ async def menu_handler(message: Message):
         "/start — запустить бота\n"
         "/menu — показать список команд\n"
         "/mem — получить мем\n"
-        "/add_product — добавить напиток"
+        "/add_product — добавить напиток\n"
+        "/booking — забронировать столик"
     )
 
 
