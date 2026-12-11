@@ -5,7 +5,6 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 main_buttons = ReplyKeyboardMarkup(
     keyboard=[
         [KeyboardButton(text="/start"), KeyboardButton(text="/mem")],
-        [KeyboardButton(text="/menu")]
     ],
     resize_keyboard=True
 )

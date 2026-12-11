@@ -1,0 +1,14 @@
+-- database: ./bot.db
+
+SELECT * FROM products;
+
+
+SELECT name, price, description, category, pr.product_id, pr.photo 
+FROM products pr
+INNER JOIN products_detail prd on pr.product_id = prd.product_id;
+
+
+
+SELECT name, guests, date, time, place, wishes, b.booking_id
+FROM bookings b
+INNER JOIN bookings_details bd ON b.booking_id = bd.booking_id;

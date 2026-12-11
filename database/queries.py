@@ -3,15 +3,31 @@ table_products = """
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT,
         price INTEGER,
-        description TEXT,
-        photo TEXT
+        photo TEXT,
+        product_id INTEGER NOT NULL
     )
 """
+insert_product = "INSERT INTO products (name, price, photo, product_id) VALUES (?, ?, ?, ?)"
 
-insert_product = """
-    INSERT INTO products (name, price, description, photo)
-    VALUES (?, ?, ?, ?)
+
+table_products_detail = """
+    CREATE TABLE IF NOT EXISTS products_detail (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        category TEXT,
+        description TEXT,
+        product_id INTEGER NOT NULL
+    )
 """
+insert_product_detail = "INSERT INTO products_detail (category, description, product_id) VALUES (?, ?, ?)"
+
+
+get_products = """
+SELECT name, price, description, category, pr.product_id, pr.photo 
+FROM products pr
+INNER JOIN products_detail prd on pr.product_id = prd.product_id;
+"""
+
+
 
 table_booking = """
     CREATE TABLE IF NOT EXISTS bookings (
@@ -20,12 +36,26 @@ table_booking = """
         guests TEXT,
         date TEXT,
         time TEXT,
-        place TEXT,
-        wishes TEXT
+        booking_id INTEGER NOT NULL
     )
 """
+insert_booking = "INSERT INTO bookings (name, guests, date, time, booking_id) VALUES (?, ?, ?, ?, ?)"
 
-insert_booking = """
-    INSERT INTO bookings (name, guests, date, time, place, wishes)
-    VALUES (?, ?, ?, ?, ?, ?)
+
+table_booking_details = """
+    CREATE TABLE IF NOT EXISTS bookings_details (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        place TEXT,
+        wishes TEXT,
+        booking_id INTEGER NOT NULL
+    )
 """
+insert_booking_details = "INSERT INTO bookings_details (place, wishes, booking_id) VALUES (?, ?, ?)"
+
+
+get_bookings = """
+SELECT name, guests, date, time, place, wishes, b.booking_id
+FROM bookings b
+INNER JOIN bookings_details bd on b.booking_id = bd.booking_id
+"""
+

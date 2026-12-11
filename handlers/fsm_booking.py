@@ -17,32 +17,27 @@ class Booking(StatesGroup):
     time = State()
     place = State()
     wishes = State()
+    booking_id = State()
 
 
 @router_booking.message(Command("booking"))
 async def start_booking(message: Message, state: FSMContext):
     await state.clear()
-    await message.answer(
-        "Добро пожаловать! Забронируем столик.\n\nКак Вас зовут?"
-    )
+    await message.answer("Добро пожаловать! Забронируем столик.\n\nКак Вас зовут?")
     await state.set_state(Booking.name)
 
 
 @router_booking.message(Booking.name)
 async def get_name(message: Message, state: FSMContext):
     await state.update_data(name=message.text)
-    await message.answer(
-        "На сколько гостей забронировать столик? Напишите количество числом."
-    )
+    await message.answer("На сколько гостей забронировать столик? Напишите количество числом.")
     await state.set_state(Booking.guests)
 
 
 @router_booking.message(Booking.guests)
 async def get_guests(message: Message, state: FSMContext):
     if not message.text or not message.text.isdigit() or int(message.text) < 1:
-        await message.answer(
-            "Пожалуйста, введите корректное количество гостей. Например: 3"
-        )
+        await message.answer("Пожалуйста, введите корректное количество гостей. Например: 3")
         return
 
     await state.update_data(guests=int(message.text))
@@ -60,10 +55,7 @@ async def get_date(message: Message, state: FSMContext):
 @router_booking.message(Booking.time)
 async def get_time(message: Message, state: FSMContext):
     await state.update_data(time=message.text)
-    await message.answer(
-        "Где предпочитаете сидеть?",
-        reply_markup=place_buttons
-    )
+    await message.answer("Где предпочитаете сидеть?", reply_markup=place_buttons)
     await state.set_state(Booking.place)
 
 
@@ -93,18 +85,27 @@ async def get_place(callback: CallbackQuery, state: FSMContext):
 
 
 @router_booking.message(Booking.wishes)
-async def finish_booking(message: Message, state: FSMContext):
+async def get_wishes(message: Message, state: FSMContext):
     await state.update_data(wishes=message.text)
+
+    await message.answer("Создайте номер бронирования:")
+    await state.set_state(Booking.booking_id)
+
+
+@router_booking.message(Booking.booking_id)
+async def finish_booking(message: Message, state: FSMContext):
+    await state.update_data(booking_id=message.text)
 
     data = await state.get_data()
 
     await add_booking_db(
-        data["name"],
-        data["guests"],
-        data["date"],
-        data["time"],
-        data["place"],
-        data["wishes"]
+        name=data['name'],
+        guests=data['guests'],
+        date=data['date'],
+        time=data['time'],
+        place=data['place'],
+        wishes=data['wishes'],
+        booking_id=data['booking_id']
     )
 
     await message.answer(
@@ -114,7 +115,8 @@ async def finish_booking(message: Message, state: FSMContext):
         f"Дата: {data['date']}\n"
         f"Время: {data['time']}\n"
         f"Место: {data['place']}\n"
-        f"Пожелания: {data['wishes']}\n\n"
+        f"Пожелания: {data['wishes']}\n"
+        f"Номер бронирования: {data['booking_id']}\n\n"
         f"Спасибо за заявку!"
     )
 
