@@ -50,9 +50,9 @@ async def get_products(message: Message):
     products = await main_db.get_products_db()
 
     for name, price, description, category, product_id, photo in products:
-        await message.answer_photo(photo=photo,
-                                   caption=f"Название - {name} \nЦена - {price} \nОписание - {description} \nКатегория - {category} \nАртикул - {product_id}")
-
+        await message.answer_photo(photo=photo, 
+                                   caption=f"Название - {name} \nЦена - {price} \nОписание - {description} \nКатегория - {category} \nАртикул - {product_id}", 
+                                   reply_markup=buttons.product_actions(product_id=product_id))
 
 
 @router_commands.message(Command("bookings"))

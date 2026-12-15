@@ -59,3 +59,8 @@ FROM bookings b
 INNER JOIN bookings_details bd on b.booking_id = bd.booking_id
 """
 
+update_product = 'UPDATE {table} SET {field} = ? WHERE product_id = ?'
+
+delete_product_detail = "DELETE FROM products_detail WHERE product_id = ?"
+
+delete_product = "DELETE FROM products WHERE product_id = ?"
