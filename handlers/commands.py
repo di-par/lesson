@@ -47,12 +47,16 @@ async def mem_inline(call: CallbackQuery):
 
 @router_commands.message(Command("products"))
 async def get_products(message: Message):
+    staff = await main_db.get_staff_list_db()
+    staff_ids = [user_id for user_id, full_name in staff]
+
     products = await main_db.get_products_db()
 
     for name, price, description, category, product_id, photo in products:
-        await message.answer_photo(photo=photo, 
-                                   caption=f"Название - {name} \nЦена - {price} \nОписание - {description} \nКатегория - {category} \nАртикул - {product_id}", 
-                                   reply_markup=buttons.product_actions(product_id=product_id))
+        if message.from_user.id in staff_ids:
+            await message.answer_photo(photo=photo, 
+                                    caption=f"Название - {name} \nЦена - {price} \nОписание - {description} \nКатегория - {category} \nАртикул - {product_id}", 
+                                    reply_markup=buttons.product_actions(product_id=product_id))
 
 
 @router_commands.message(Command("bookings"))

@@ -5,7 +5,7 @@ from handlers import commands, echo, fsm_add_products, about, fsm_booking
 from config import bot, dp
 from database.main_db import create_table
 from aiogram.types import BotCommand
-from handlers import fsm_edit_products, fsm_delete_products
+from handlers import fsm_edit_products, fsm_delete_products, fsm_registration_staff
 
 async def set_commands():
     commands = [
@@ -28,13 +28,15 @@ async def on_startup():
     )
 
 
-dp.include_router(commands.router_commands)
-dp.include_router(fsm_add_products.router_fsm)
-dp.include_router(fsm_booking.router_booking)
-dp.include_router(about.router_about)
+dp.include_router(router=commands.router_commands)
+dp.include_router(router=fsm_add_products.router_fsm)
+dp.include_router(router=fsm_booking.router_booking)
+dp.include_router(router=about.router_about)
 dp.include_router(router=fsm_edit_products.router_fsm_edit)
-dp.include_router(fsm_delete_products.router_fsm_delete)
-dp.include_router(echo.router_echo)
+dp.include_router(router=fsm_delete_products.router_fsm_delete)
+dp.include_router(router=fsm_registration_staff.router_staff)
+
+dp.include_router(router=echo.router_echo)
 
 dp.startup.register(on_startup)
 

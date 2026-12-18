@@ -19,6 +19,12 @@ router_fsm_edit = Router()
 
 @router_fsm_edit.callback_query(F.data.startswith('edit:'))
 async def edit_start(call: CallbackQuery, state: FSMContext):
+    check = await main_db.is_staff_db(user_id=call.from_user.id)
+
+    if not check:
+        await call.answer('У вас нет доступа!', show_alert=True)
+        return
+
     product_id = call.data.split(':')[1]
     print(product_id)
     await state.update_data(product_id=product_id)
